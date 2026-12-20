@@ -17,7 +17,7 @@ before(async () => {
     // Force a unique disposable database even if the URI points elsewhere.
     await mongoose.connect(uri, { dbName: 'placementpilot_test_' + process.pid + '_' + Date.now(), serverSelectionTimeoutMS: 5000 });
   } else {
-    mongo = await MongoMemoryServer.create({ instance: { args: ['--nounixsocket'] } });
+    mongo = await MongoMemoryServer.create();
     await mongoose.connect(mongo.getUri());
   }
 });
@@ -91,4 +91,22 @@ test('malformed JSON and unknown API routes return JSON errors', async () => {
   await request(app).post('/api/applications').set('Content-Type', 'application/json').send('{broken').expect(400);
   const response = await request(app).get('/api/unknown').expect(404);
   assert.equal(response.body.message, 'API route not found.');
+});
+test('patch rejects an empty body without changing the record', async () => {
+  const record = await Application.create(sample);
+
+  const response = await request(app)
+    .patch('/api/applications/' + record.id)
+    .send({})
+    .expect(400);
+
+  assert.equal(
+    response.body.message,
+    'Provide at least one valid field to update.'
+  );
+
+  assert.equal(
+    (await Application.findById(record.id)).status,
+    sample.status
+  );
 });
