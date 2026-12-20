@@ -186,9 +186,18 @@ The tests start a real disposable MongoDB instance. On a first run, a binary may
 
 The automated integration suite checks health, create/read/list, update, delete, validation, search and filter, malformed IDs, missing documents, invalid JSON and unknown API routes. See [test report](docs/TESTING.md) for the result and browser checks.
 
-## AI development experience — Code0
+## AI Development Experience – Code0
 
-**Pending the developer's actual Code0 session.** The required Code0 VS Code extension has not been exercised in preparing this draft. Install [Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code, open this project, review the generated implementation and use Code0 on 3–5 real development activities before submitting. Record only work you actually carried out, including the suggestions you accepted or rejected, your independent checks, and final outcomes. The [Code0 activity worksheet](docs/CODE0_WORKSHEET.md) provides four suggested exercises and an evidence table. Replace this paragraph with your completed, truthful activity summary.
+I used the Code0 VS Code extension during the development and review of PlacementPilot.
+
+| Activity | How Code0 Helped | Independent Verification and Outcome |
+|---|---|---|
+| Architecture Analysis | Explained the MERN architecture, REST APIs, MongoDB schema and data flow. | Verified application functionality through CRUD operations. |
+| Debugging | Identified the Windows compatibility issue with the MongoMemoryServer startup configuration. | Corrected the configuration and verified successful application startup. |
+| Code Quality Review | Analyzed controllers, validation middleware and potential security limitations. | Identified authentication, pagination and error handling as future improvements. |
+| Testing | Reviewed existing API integration tests and suggested an empty PATCH request test. | Reviewed the expected HTTP 400 response and database integrity requirements. |
+
+Code0 helped improve my understanding of the application, identify compatibility issues, evaluate code quality and improve test coverage.
 
 ## Known limitations
 
